@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# Notebook Todo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A notebook-inspired todo app built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+It lets users create, edit, delete, and complete todos with a paper-like interface, while storing everything in `localStorage` so data stays available after refresh with no auth or backend required.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Preview
 
-## React Compiler
+![Notebook Todo preview](./Assets/todo.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Highlights
 
-## Expanding the ESLint configuration
+- Notebook-style UI with ruled paper todo cards
+- Add, update, delete, and mark todos as complete
+- Separate sections for active and completed pages
+- Local storage persistence in the browser
+- Mobile-friendly responsive layout
+- Read-more support for long notes
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite
+- CSS
+- Browser `localStorage`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run The Project
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+## Project Idea
+
+The app is designed to feel like writing tasks into a physical notebook instead of using a generic dashboard. Each todo appears like a notebook page, with lined paper styling, a handwritten-workspace feel, and controls that stay simple and focused.
+
+## Main Features
+
+### Todo actions
+
+- Create a new todo with a title and optional notes
+- Edit existing todos inline
+- Delete todos instantly
+- Toggle completion from the notebook page header
+
+### Persistence
+
+- Todos are saved in browser `localStorage`
+- Data remains available after page reload
+- No account, login, or backend setup needed
+
+### Notes experience
+
+- Notes render line-by-line to match the notebook layout
+- Long notes can be expanded with `Read more`
+- Completed todos can be restored back to the active list
+
+## Scripts
+
+```bash
+npm run dev      # start local development
+npm run build    # create production build
+npm run preview  # preview production build
+npm run lint     # run ESLint
 ```
