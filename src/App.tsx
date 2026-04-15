@@ -396,7 +396,6 @@ function App() {
         <section className="composer" aria-labelledby="add-todo-heading">
           <div className="composer-heading">
             <div>
-              <p className="section-kicker">Fresh page</p>
               <h2 id="add-todo-heading">Add something worth remembering</h2>
             </div>
             <p className="helper-copy">
@@ -481,7 +480,6 @@ function App() {
                     <div className="page-content">
                       <div className="todo-meta">
                         <span>Created {new Date(todo.createdAt).toLocaleDateString()}</span>
-                        <span>{todo.notes ? 'Lined page' : 'Quick note'}</span>
                       </div>
 
                       {isEditing ? (

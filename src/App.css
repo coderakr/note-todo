@@ -515,80 +515,253 @@
 
 @media (max-width: 640px) {
   .desk {
-    padding: 12px 8px 20px;
+    padding: 0 0 10px;
   }
 
   .notebook-shell {
-    padding: 16px 10px;
-    border-radius: 18px;
+    width: 100%;
+    padding: 10px 8px 12px;
+    border-radius: 0;
+    border-inline: 0;
+    border-top: 0;
+    box-shadow:
+      0 8px 24px rgba(80, 51, 22, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .notebook-shell::before {
-    width: 36px;
+    left: 10px;
+    width: 14px;
     background:
-      radial-gradient(circle at center, rgba(138, 102, 65, 0.62) 0 5px, transparent 5.5px)
-        center 32px / 100% 42px repeat-y,
-      linear-gradient(180deg, rgba(132, 95, 57, 0.12), rgba(255, 255, 255, 0));
+      radial-gradient(circle at center, rgba(138, 102, 65, 0.42) 0 3px, transparent 3.5px)
+        center 18px / 100% 38px repeat-y,
+      linear-gradient(180deg, rgba(132, 95, 57, 0.06), rgba(255, 255, 255, 0));
+    border-right: 0;
   }
 
   .notebook-shell::after {
-    inset: 10px;
+    inset: 6px 6px 8px;
     border-radius: 16px;
   }
 
   .notebook-header,
   .composer,
   .stack-section {
-    margin-left: 12px;
+    margin-left: 18px;
+  }
+
+  .notebook-header {
+    margin-bottom: 10px;
+    padding-right: 4px;
+  }
+
+  .notebook-header h1 {
+    font-size: clamp(1.8rem, 11vw, 2.45rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
   }
 
   .composer,
   .stack-section {
-    padding: 16px 14px;
+    border-radius: 20px;
+    padding: 13px 12px;
+  }
+
+  .composer {
+    margin-bottom: 14px;
+  }
+
+  .stack-section {
+    margin-top: 14px;
+  }
+
+  .composer-heading {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .composer-heading h2,
+  .stack-heading h2 {
+    font-size: 1.12rem;
+    line-height: 1.18;
   }
 
   .subtitle {
-    font-size: 0.95rem;
+    margin-top: 8px;
+    max-width: none;
+    font-size: 0.9rem;
+    line-height: 1.42;
   }
 
   .helper-copy {
-    line-height: 1.45;
+    max-width: none;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .composer-form,
+  .edit-form {
+    gap: 10px;
+  }
+
+  .field {
+    gap: 5px;
+  }
+
+  .field span {
+    font-size: 0.9rem;
+  }
+
+  .field input,
+  .field textarea {
+    border-radius: 13px;
+    padding: 11px 13px;
+  }
+
+  .field textarea {
+    min-height: 98px;
+  }
+
+  .composer-footer,
+  .stack-heading {
+    gap: 6px;
+  }
+
+  .meta-chip,
+  .section-kicker,
+  .section-count,
+  .helper-copy,
+  .todo-meta {
+    letter-spacing: 0.09em;
   }
 
   .todo-card {
-    --page-rule-gap: 2.45rem;
+    --page-rule-gap: 2.15rem;
+    border-radius: 16px;
+    margin-bottom: 12px;
     min-height: 0;
   }
 
+  .todo-meta {
+    gap: 3px;
+    padding-top: 0.25rem;
+    font-size: 0.66rem;
+  }
+
   .page-margin {
-    left: 24px;
+    left: 16px;
   }
 
   .page-content {
-    padding: 0 14px 16px 38px;
-  }
-
-  .todo-copy h3 {
-    font-size: 1.25rem;
-  }
-
-  .todo-meta {
-    gap: 4px;
+    padding: 0 12px 14px 24px;
   }
 
   .todo-heading {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .todo-copy h3 {
+    font-size: 1.08rem;
+  }
+
+  .completion-toggle {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .note-line,
+  .read-more-button {
+    font-size: 0.88rem;
   }
 
   .card-actions {
     width: 100%;
     min-height: auto;
+    gap: 6px;
   }
 
   .primary-button,
   .secondary-button,
   .ghost-button {
     width: 100%;
+    min-height: 2.45rem;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
     justify-content: center;
+  }
+
+  .empty-state {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .notebook-shell {
+    padding: 8px 6px 10px;
+  }
+
+  .notebook-shell::before {
+    left: 8px;
+    width: 12px;
+    background:
+      radial-gradient(circle at center, rgba(138, 102, 65, 0.38) 0 2.5px, transparent 3px)
+        center 16px / 100% 34px repeat-y,
+      linear-gradient(180deg, rgba(132, 95, 57, 0.05), rgba(255, 255, 255, 0));
+  }
+
+  .notebook-shell::after {
+    inset: 5px 5px 7px;
+    border-radius: 14px;
+  }
+
+  .notebook-header,
+  .composer,
+  .stack-section {
+    margin-left: 16px;
+  }
+
+  .notebook-header h1 {
+    font-size: clamp(1.65rem, 10.5vw, 2.2rem);
+  }
+
+  .subtitle {
+    font-size: 0.84rem;
+  }
+
+  .composer,
+  .stack-section {
+    padding: 12px 10px;
+  }
+
+  .composer-heading h2,
+  .stack-heading h2 {
+    font-size: 1.02rem;
+  }
+
+  .field input,
+  .field textarea {
+    padding: 10px 12px;
+  }
+
+  .todo-card {
+    --page-rule-gap: 2.05rem;
+  }
+
+  .page-margin {
+    left: 14px;
+  }
+
+  .page-content {
+    padding: 0 10px 12px 21px;
+  }
+
+  .todo-copy h3 {
+    font-size: 1rem;
+  }
+
+  .note-line,
+  .read-more-button {
+    font-size: 0.84rem;
   }
 }
